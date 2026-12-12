@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Машина {{ vehicle.plate_number }} | FleetManager{% endblock %}
+
+{% block content %}
+<h2>Карточка автомобиля</h2>
+
+<p><b>ID:</b> {{ vehicle.id }}</p>
+<p><b>Госномер:</b> {{ vehicle.plate_number }}</p>
+<p><b>Модель:</b> {{ vehicle.model }}</p>
+<p><b>Статус:</b> <span id="vehicle-status">{{ vehicle.status }}</span></p>
+<p><b>Пробег:</b> {{ vehicle.odometer }}</p>
+
+<p><a href="/vehicles">Назад к списку</a></p>
+
+{% if user.role == "dispatcher" %}
+    <p>
+        <button type="button" onclick="toggleStatus({{ vehicle.id }})">Сменить статус</button>
+    </p>
+    <p id="status-message" class="success-message"></p>
+    <p><a href="/vehicles/{{ vehicle.id }}/edit">Редактировать</a></p>
+    <form method="post" action="/vehicles/{{ vehicle.id }}/delete">
+        <button type="submit">Удалить</button>
+    </form>
+
+    <script>
+        async function toggleStatus(vehicleId) {
+            const messageEl = document.getElementById("status-message");
+            const statusEl = document.getElementById("vehicle-status");
+
+            try {
+                const response = await fetch(`/api/vehicles/${vehicleId}/toggle-status`, {
+                    method: "POST",
+                });
+
+                if (!response.ok) {
+                    messageEl.className = "error-message";
+                    messageEl.textContent = "Не удалось сменить статус (код " + response.status + ")";
+                    return;
+                }
+
+                const data = await response.json();
+                statusEl.textContent = data.status;
+                messageEl.className = "success-message";
+                messageEl.textContent = "Статус обновлён: " + data.status;
+            } catch (error) {
+                messageEl.className = "error-message";
+                messageEl.textContent = "Ошибка сети при смене статуса.";
+            }
+        }
+    </script>
+{% endif %}
+{% endblock %}

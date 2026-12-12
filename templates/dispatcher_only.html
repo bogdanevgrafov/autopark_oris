@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block title %}Раздел диспетчера | FleetManager{% endblock %}
+
+{% block content %}
+<h2>Раздел диспетчера</h2>
+<p>Доступ выдан пользователю {{ user.username }} с ролью {{ user.role }}.</p>
+{% endblock %}

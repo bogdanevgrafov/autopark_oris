@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Рейсы | FleetManager{% endblock %}
+
+{% block content %}
+<h2>Список рейсов</h2>
+
+{% if user.role == "dispatcher" %}
+    <p><a href="/trips/upload">Загрузить рейсы из CSV</a></p>
+{% endif %}
+
+{% if trips %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Автомобиль</th>
+            <th>Маршрут</th>
+            <th>Водитель</th>
+            <th>Пробег (км)</th>
+            <th>Топливо (л)</th>
+            <th>Статус</th>
+        </tr>
+        {% for trip in trips %}
+            <tr>
+                <td>{{ trip.id }}</td>
+                <td>
+                    {% if trip.vehicle %}
+                        <a href="/vehicles/{{ trip.vehicle.id }}">{{ trip.vehicle.plate_number }} ({{ trip.vehicle.model }})</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    {% if trip.route %}
+                        {{ trip.route.name }} ({{ trip.route.start_point }} → {{ trip.route.end_point }})
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    {% if trip.driver %}
+                        {{ trip.driver.username }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ trip.distance }}</td>
+                <td>{{ trip.fuel_used }}</td>
+                <td>{{ trip.status }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>Рейсов пока нет.</p>
+{% endif %}
+{% endblock %}

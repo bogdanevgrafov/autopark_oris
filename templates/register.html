@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация | FleetManager{% endblock %}
+
+{% block content %}
+<h2>Регистрация</h2>
+
+{% if error == "exists" %}
+    <p class="error-message">Пользователь с таким логином уже есть.</p>
+{% elif error == "badrole" %}
+    <p class="error-message">Роль должна быть dispatcher или driver.</p>
+{% elif error == "empty" %}
+    <p class="error-message">Логин и пароль не должны быть пустыми.</p>
+{% endif %}
+
+<form method="post" action="/api/register">
+    <label>Логин: <input type="text" name="username" required></label>
+    <label>Пароль: <input type="password" name="password" required></label>
+    <label>Роль:
+        <select name="role" required>
+            <option value="driver">driver</option>
+            <option value="dispatcher">dispatcher</option>
+        </select>
+    </label>
+    <button type="submit">Создать аккаунт</button>
+</form>
+{% endblock %}

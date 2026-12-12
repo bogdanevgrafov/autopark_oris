@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Кабинет | FleetManager{% endblock %}
+
+{% block content %}
+<h2>Личный кабинет</h2>
+<p>Пользователь: <b>{{ user.username }}</b></p>
+<p>Роль: <b>{{ user.role }}</b></p>
+<p><a href="/vehicles">Перейти к автомобилям</a></p>
+<p><a href="/trips">Перейти к рейсам</a></p>
+
+{% if user.role == "dispatcher" %}
+    <p><a href="/dispatcher-only">Перейти в раздел диспетчера</a></p>
+{% endif %}
+{% endblock %}

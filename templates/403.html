@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}403 | FleetManager{% endblock %}
+
+{% block content %}
+<h2>403 - Недостаточно прав</h2>
+{% if needed_role %}
+    <p class="error-message">Для этой страницы нужна роль: {{ needed_role }}.</p>
+{% endif %}
+<p><a href="/dashboard">Вернуться в кабинет</a></p>
+{% endblock %}

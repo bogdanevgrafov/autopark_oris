@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Создание автомобиля | FleetManager{% endblock %}
+
+{% block content %}
+<h2>Добавить автомобиль</h2>
+
+{% if error == "empty_plate" %}
+    <p class="error-message">Госномер не должен быть пустым.</p>
+{% elif error == "empty_model" %}
+    <p class="error-message">Модель не должна быть пустой.</p>
+{% elif error == "bad_status" %}
+    <p class="error-message">Статус должен быть "В строю" или "На ТО".</p>
+{% elif error == "bad_odometer" %}
+    <p class="error-message">Пробег должен быть целым числом 0 или больше.</p>
+{% elif error == "plate_exists" %}
+    <p class="error-message">Машина с таким госномером уже существует.</p>
+{% endif %}
+
+<form method="post" action="/vehicles/create">
+    <label>Госномер: <input type="text" name="plate_number" required></label>
+    <label>Модель: <input type="text" name="model" required></label>
+    <label>Статус:
+        <select name="status" required>
+            <option value="В строю">В строю</option>
+            <option value="На ТО">На ТО</option>
+        </select>
+    </label>
+    <label>Пробег: <input type="number" name="odometer" min="0" required></label>
+    <button type="submit">Сохранить</button>
+</form>
+
+<p><a href="/vehicles">Назад к списку</a></p>
+{% endblock %}

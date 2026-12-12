@@ -1,0 +1,4 @@
+plate_number,route_name,driver_username,distance,fuel_used,status
+А123ВС77,Склад - Центр,driver1,35,5.4,done
+В456ОР77,Москва - Тверь,driver2,190,51.0,done
+Е789МК77,Аэропорт - Склад,driver1,42,6.8,in_progress

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Автомобили | FleetManager{% endblock %}
+
+{% block content %}
+<h2>Автомобили</h2>
+
+{% if user.role == "dispatcher" %}
+    <p><a href="/vehicles/create">Добавить автомобиль</a></p>
+{% endif %}
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Госномер</th>
+        <th>Модель</th>
+        <th>Статус</th>
+        <th>Пробег</th>
+    </tr>
+    {% for vehicle in vehicles %}
+        <tr>
+            <td>{{ vehicle.id }}</td>
+            <td><a href="/vehicles/{{ vehicle.id }}">{{ vehicle.plate_number }}</a></td>
+            <td>{{ vehicle.model }}</td>
+            <td>{{ vehicle.status }}</td>
+            <td>{{ vehicle.odometer }}</td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

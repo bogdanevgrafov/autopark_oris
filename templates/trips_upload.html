@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Загрузка CSV | FleetManager{% endblock %}
+
+{% block content %}
+<h2>Загрузка рейсов из CSV</h2>
+
+<p>Загрузите CSV-файл в кодировке UTF-8 с колонками:</p>
+<p><code>plate_number,route_name,driver_username,distance,fuel_used,status</code></p>
+<p>Пример строки: <code>А123ВС77,Склад - Центр,driver1,35,5.4,done</code></p>
+
+{% if error %}
+    <p class="error-message">{{ error }}</p>
+{% endif %}
+
+{% if result %}
+    <p class="success-message">
+        Загружено рейсов: {{ result.added }}. Пропущено строк: {{ result.skipped }}.
+    </p>
+    {% if result.errors %}
+        <div class="error-message">
+            <p>Ошибки в строках:</p>
+            <ul>
+                {% for item in result.errors %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endif %}
+
+<form method="post" action="/trips/upload" enctype="multipart/form-data">
+    <label>
+        CSV-файл:
+        <input type="file" name="file" accept=".csv" required>
+    </label>
+    <button type="submit">Загрузить и сохранить</button>
+</form>
+
+<p><a href="/trips">Перейти к списку рейсов</a></p>
+{% endblock %}
